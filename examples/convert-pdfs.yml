@@ -1,0 +1,19 @@
+name: Convert PDFs to Markdown
+on:
+  workflow_dispatch:
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: pdf
+        uses: xsi-hq/pdf-to-markdown-action@v1
+        with:
+          apify-token: ${{ secrets.APIFY_TOKEN }}
+          urls: |
+            https://arxiv.org/pdf/1706.03762
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-markdown
+          path: pdf-markdown

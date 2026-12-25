@@ -1,0 +1,65 @@
+name: PDF to Markdown (Apify)
+description: Convert public PDF links to clean Markdown for docs, RAG and LLM checks with the xsi/pdf-to-markdown Apify Actor.
+author: xsi
+branding:
+  icon: file-text
+  color: blue
+inputs:
+  apify-token:
+    description: Apify API token of the account that runs and pays for the Actor (pay per event on Apify).
+    required: true
+  urls:
+    description: Public PDF links, one per line (direct PDF links, arXiv, public Google Drive or Dropbox links, GitHub files).
+    required: true
+  output-dir:
+    description: Directory where one Markdown file per PDF and results.json are written.
+    required: false
+    default: pdf-markdown
+  pages:
+    description: Only convert these pages, for example "1-5, 8". Empty means all pages.
+    required: false
+    default: ''
+  ocr:
+    description: OCR mode for scanned pages, auto, off or always.
+    required: false
+    default: auto
+  max-pages-per-pdf:
+    description: Longer documents are cut here (cost control), from 1 to 5000.
+    required: false
+    default: '500'
+  max-charge-usd:
+    description: Maximum amount in USD the Actor run may charge to the Apify account, at least 0.01.
+    required: false
+    default: '1'
+  timeout-seconds:
+    description: Maximum time to wait for the Actor run, from 30 to 3600 seconds.
+    required: false
+    default: '600'
+outputs:
+  converted-count:
+    description: Number of PDFs converted to Markdown.
+    value: ${{ steps.convert.outputs.converted-count }}
+  failed-count:
+    description: Number of links that did not produce Markdown.
+    value: ${{ steps.convert.outputs.failed-count }}
+  results-json:
+    description: Path of the JSON file with one entry per link (url, file, title, page count, error).
+    value: ${{ steps.convert.outputs.results-json }}
+  output-dir:
+    description: Directory containing the Markdown files.
+    value: ${{ steps.convert.outputs.output-dir }}
+runs:
+  using: composite
+  steps:
+    - id: convert
+      shell: bash
+      env:
+        APIFY_TOKEN: ${{ inputs.apify-token }}
+        INPUT_URLS: ${{ inputs.urls }}
+        INPUT_OUTPUT_DIR: ${{ inputs.output-dir }}
+        INPUT_PAGES: ${{ inputs.pages }}
+        INPUT_OCR: ${{ inputs.ocr }}
+        INPUT_MAX_PAGES_PER_PDF: ${{ inputs.max-pages-per-pdf }}
+        INPUT_MAX_CHARGE_USD: ${{ inputs.max-charge-usd }}
+        INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout-seconds }}
+      run: node "${{ github.action_path }}/scripts/convert.mjs"
