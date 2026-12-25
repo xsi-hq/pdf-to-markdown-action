@@ -1,5 +1,7 @@
 # PDF to Markdown (Apify)
 
+Product page: https://xsi-hq.github.io/paid-apify-catalog/pdf-to-markdown/
+
 GitHub Action that converts public PDF links into clean Markdown and writes one `.md` file per PDF, plus a `results.json` summary and a job summary table.
 
 It runs the public Apify Actor [xsi/pdf-to-markdown](https://apify.com/xsi/pdf-to-markdown): title, headings, lists, tables, two-column reading order, headers and footers removed, OCR for scanned pages. The Actor is paid per event on Apify and is billed to the Apify account whose token you provide. No crypto wallet is needed.
