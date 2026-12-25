@@ -69,6 +69,11 @@ Pricing is set by the Actor on Apify and can change: see the [pricing page](http
 - Apify MCP tool for AI agents: `https://mcp.apify.com?tools=xsi/pdf-to-markdown`
 - XSI-Ai: https://xsi-ai.com
 
+
+## n8n workflow
+
+Importable n8n workflow: [n8n/pdf-to-markdown-n8n.json](n8n/pdf-to-markdown-n8n.json). It calls the public paid Apify Actor [xsi/pdf-to-markdown](https://apify.com/xsi/pdf-to-markdown) at `https://api.apify.com/v2/acts/xsi~pdf-to-markdown/run-sync-get-dataset-items` with a `maxTotalChargeUsd` cap. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. This file is not an n8n library listing.
+
 ## License
 
 MIT
